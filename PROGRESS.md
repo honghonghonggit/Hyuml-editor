@@ -370,6 +370,10 @@ sequenceDiagram
 
 ## 9. 변경 이력 (최신이 위)
 
+### 2026-12-25 — 코드 창에서 스페이스바가 입력되지 않던 문제 (honghonghonggit 저장소)
+- **원인**: Monaco 0.55 의 기본 입력 방식(EditContext)은 `textarea` 가 아닌 `div` 라서 React Flow 가 입력칸으로 보지 않고, 스페이스바(화면 이동 키)의 기본 동작을 막았다.
+- **수정**: `ui/editor/CodeEditor.tsx` 의 Monaco 옵션에 `editContext: false`(기존 `textarea` 입력 방식)를 지정.
+
 ### 2026-11-24 — PR #4·#5 (팀원 honghonghonggit, 2026-11-23 본인이 머지) 반영·검토
 PR 본문과 PROGRESS 갱신이 비어 있어서 pull 후 코드를 읽고 검증한 결과를 기록한다.
 - **PR #4 "N-01: 글꼴 크기에 맞춰 클래스 상자 자동 폭 상한 확대"** — `core/layout/measure.ts`

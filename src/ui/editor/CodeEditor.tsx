@@ -95,7 +95,8 @@ export function CodeEditor() {
             const next = value ?? '';
             if (next !== useDiagramStore.getState().doc.source) useDiagramStore.getState().setSource(next);
           }}
-          options={{ minimap: { enabled: false }, fontSize: 14, wordWrap: 'on', scrollBeyondLastLine: false, automaticLayout: true }}
+          // editContext: false — 새 입력 방식(EditContext)은 div 로 입력받아 React Flow 가 입력칸으로 알아보지 못하고 스페이스바를 화면 이동 키로 가로챈다
+          options={{ minimap: { enabled: false }, fontSize: 14, wordWrap: 'on', scrollBeyondLastLine: false, automaticLayout: true, editContext: false }}
         />
       </div>
       {diagnostics.length > 0 && (
